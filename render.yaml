@@ -1,0 +1,27 @@
+services:
+  - type: worker
+    name: penny-websocket-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scanner.py
+    envVars:
+      - key: ALPACA_API_KEY
+        sync: false
+      - key: ALPACA_SECRET_KEY
+        sync: false
+      - key: ALPACA_FEED
+        value: "iex"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: WATCHLIST
+        value: "SOUN,BBAI,MARA,RIOT,PLUG"
+      - key: MIN_PRICE
+        value: "0.10"
+      - key: MAX_PRICE
+        value: "15.0"
+      - key: RVOL_MULT
+        value: "2.5"
+      - key: COOLDOWN_SECONDS
+        value: "300"
