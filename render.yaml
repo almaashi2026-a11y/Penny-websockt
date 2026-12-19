@@ -1,9 +1,11 @@
 services:
-  - type: worker
-    name: penny-websocket-bot
+  - type: web
+    name: penny-momentum-bot
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python scanner.py
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
     envVars:
       - key: ALPACA_API_KEY
         sync: false
@@ -15,13 +17,23 @@ services:
         sync: false
       - key: TELEGRAM_CHAT_ID
         sync: false
-      - key: WATCHLIST
-        value: "SOUN,BBAI,MARA,RIOT,PLUG"
       - key: MIN_PRICE
-        value: "0.10"
+        value: "0.20"
       - key: MAX_PRICE
         value: "15.0"
+      - key: MIN_VOLUME
+        value: "500000"
+      - key: MIN_GAP_PCT
+        value: "5.0"
+      - key: MAX_SYMBOLS
+        value: "120"
+      - key: REFRESH_SECONDS
+        value: "600"
       - key: RVOL_MULT
         value: "2.5"
+      - key: BUY_POWER_MIN
+        value: "0.65"
       - key: COOLDOWN_SECONDS
         value: "300"
+      - key: ALERT_MOMENTUM_BO
+        value: "false"
